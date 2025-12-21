@@ -2,44 +2,50 @@ import re
 from datetime import date
 from math import ceil
 
-email1 = {
+# Тестовые данные:
+# email1 = {
+#     "subject": "Quarterly Report",
+#     "from": "Alice.Cooper@Company. ",
+#     "to": " bob_smith@Gmail.com ",
+#     "body": "Hello Bob,\n\tHere is the quarterly report.\n\tPlease review and let me know your feedback.\n\nBest,\nAlice"
+# }
+#
+# email2 = {
+#     "subject": " Weekd plans ",
+#     "from": "katya_yan@yandex. ",
+#     "to": "frid@mail. ",
+#     "body": "\tHey!\nLet's go hiking this weekd.\nBring snacks!\n"
+# }
+#
+# email3 = {
+#     "subject": "Reminder: Meeting",
+#     "from": "ceo@corporation.com ",
+#     "to": " team_lead@outlook.com ",
+#     "body": " "
+# }
+#
+# email4 = {
+#     "subject": " ",
+#     "from": " alex@business.net ",
+#     "to": " hr@company. ",
+#     "body": "Hi HR,\nPlease find attached my updated CV.\nThanks!"
+# }
+#
+# email5 = {
+#     "subject": "Project collaboration",
+#     "from": " partner@organization.org ",
+#     "to": "lead_dev@icloud.com ",
+#     "body": "Hello,\nWe are interested in a partnership.\tPlease reply soon.\nRegards,\nTeam"
+# }
+
+# 1. Создайте словарь email, содержащий следующие поля:
+# "subject" (тема письма), "from" (адрес отправителя), "to" (адрес получателя), "body" (текст письма).
+email = {
     "subject": "Quarterly Report",
     "from": "Alice.Cooper@Company. ",
     "to": " bob_smith@Gmail.com ",
     "body": "Hello Bob,\n\tHere is the quarterly report.\n\tPlease review and let me know your feedback.\n\nBest,\nAlice"
 }
-
-email2 = {
-    "subject": " Weekd plans ",
-    "from": "katya_yan@yandex. ",
-    "to": "frid@mail. ",
-    "body": "\tHey!\nLet's go hiking this weekd.\nBring snacks!\n"
-}
-
-email3 = {
-    "subject": "Reminder: Meeting",
-    "from": "ceo@corporation.com ",
-    "to": " team_lead@outlook.com ",
-    "body": " "
-}
-
-email4 = {
-    "subject": " ",
-    "from": " alex@business.net ",
-    "to": " hr@company. ",
-    "body": "Hi HR,\nPlease find attached my updated CV.\nThanks!"
-}
-
-email5 = {
-    "subject": "Project collaboration",
-    "from": " partner@organization.org ",
-    "to": "lead_dev@icloud.com ",
-    "body": "Hello,\nWe are interested in a partnership.\tPlease reply soon.\nRegards,\nTeam"
-}
-
-# 1. Создайте словарь email, содержащий следующие поля:
-# "subject" (тема письма), "from" (адрес отправителя), "to" (адрес получателя), "body" (текст письма).
-email = email1
 print("1) Выбран email:")
 print(email)
 
@@ -71,21 +77,21 @@ print(email["short_body"])
 
 # 6. Списки доменов: создайте список личных доменов и список корпоративных доменов
 # с учетом того что там должны быть только уникальные значение.
-personal_domains = {
+personal_domains = [
     "gmail.com", "list.ru", "yahoo.com", "outlook.com", "hotmail.com",
     "icloud.com", "yandex.ru", "mail.ru", "bk.ru", "inbox.ru"
-}
+]
 
-corporate_domains = {
+corporate_domains = [
     "company.ru", "corporation.com", "university.edu", "organization.org", "business.net"
-}
+]
 
 print("\n6) Личные домены:", personal_domains)
 print("Корпоративные домены:", corporate_domains)
 
 # 7. Проверьте что в списке личных и корпоративных доменов нет пересечений:
 # ни один домен не должен входить в оба списка одновременно.
-assert personal_domains & corporate_domains == set(), "Есть пересечения между личными и корпоративными доменами"
+assert set(personal_domains) & set(corporate_domains) == set(), "Есть пересечения между личными и корпоративными доменами"
 print("\n7) Пересечений между доменами нет")
 
 # 8. Проверьте «корпоративность» отправителя: создайте булеву переменную is_corporate,
